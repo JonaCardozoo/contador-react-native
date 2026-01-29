@@ -1,45 +1,24 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+/* eslint-disable react-native/no-inline-styles */
+/* eslint-disable react/no-unstable-nested-components */
+import { SafeAreaView } from "react-native-safe-area-context";
+// import { HelloWordScreen } from "./src/presentation/screens/HelloWorldScreen";
+// import { CounterScreen } from "./src/presentation/screens/CounterScreen";
+import { PaperProvider } from "react-native-paper";
+import { CounterScreenM3 } from "./src/presentation/screens/CounterScreenM3";
+import Icon from "react-native-vector-icons/Ionicons";
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+export const App = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <PaperProvider 
+      settings={{
+        icon: (props) => <Icon {...props} />,
+      }}
+    
+    >
+      <SafeAreaView style={{ flex: 1 }}>
+        {/* <HelloWordScreen name="Matias Abella"/> */}
+        <CounterScreenM3 />
+      </SafeAreaView>
+    </PaperProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
